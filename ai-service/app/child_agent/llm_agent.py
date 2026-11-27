@@ -5,6 +5,7 @@ from app.child_agent.models import ConversationTurn
 from app.child_agent.prompt_builder import SYSTEM_PREAMBLE, build_prompt
 from app.child_state_engine.models import ChildState, TurnOutcome
 from app.curriculum.models import CurriculumTopicDTO
+from app.experiment.config import ExperimentConfig
 from app.llm_runtime import ollama_client
 
 _SPEAKER_LABEL = re.compile(r"^\s*(child'?s response|child|lumi)\s*:\s*", re.IGNORECASE)
@@ -30,7 +31,12 @@ def generate_child_response(
     teacher_utterance: str,
     correction_notes: Optional[List[str]] = None,
     history: Optional[List[ConversationTurn]] = None,
+    config: Optional[ExperimentConfig] = None,
+    seed: Optional[int] = None,
 ) -> str:
-    prompt = build_prompt(outcome, state, topic, teacher_utterance, correction_notes, history)
-    raw = ollama_client.generate(prompt, system=SYSTEM_PREAMBLE)
+    prompt = build_prompt(outcome, state, topic, teacher_utterance, correction_notes, history, config)
+    if seed is None:
+        raw = ollama_client.generate(prompt, system=SYSTEM_PREAMBLE)
+    else:
+        raw = ollama_client.generate(prompt, system=SYSTEM_PREAMBLE, seed=seed)
     return _clean(raw)

@@ -21,7 +21,12 @@ _FALLBACK_RESPONSES = {
 }
 
 
-def generate_response_text(outcome: TurnOutcome, topic: CurriculumTopicDTO) -> str:
+def generate_response_text(
+    outcome: TurnOutcome,
+    topic: CurriculumTopicDTO,
+    rng: random.Random | None = None,
+) -> str:
+    rng = rng if rng is not None else random
     if outcome == TurnOutcome.CORRECT:
         if topic.acceptable_answers:
             return f"Um, I think it's {topic.acceptable_answers[0]}!"
@@ -33,9 +38,9 @@ def generate_response_text(outcome: TurnOutcome, topic: CurriculumTopicDTO) -> s
         return "I'm not sure... is it this one?"
 
     if outcome == TurnOutcome.NEEDS_CLARIFICATION:
-        return random.choice(_CLARIFICATION_PHRASES)
+        return rng.choice(_CLARIFICATION_PHRASES)
 
-    return random.choice(_DISTRACTED_PHRASES)
+    return rng.choice(_DISTRACTED_PHRASES)
 
 
 def generate_fallback_response(outcome: TurnOutcome) -> str:

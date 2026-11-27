@@ -10,8 +10,17 @@ from app.response_validator.rules import ALL_RULES
 class ValidationResult:
     is_valid: bool
     issues: List[str] = field(default_factory=list)
+    violated_rule_ids: List[str] = field(default_factory=list)
 
 
 def validate_response(text: str, outcome: TurnOutcome, topic: CurriculumTopicDTO, state: ChildState) -> ValidationResult:
-    issues = [issue for rule in ALL_RULES if (issue := rule(text, outcome, topic, state))]
-    return ValidationResult(is_valid=len(issues) == 0, issues=issues)
+    violations = []
+    for rule in ALL_RULES:
+        issue = rule(text, outcome, topic, state)
+        if issue:
+            violations.append((rule.__name__, issue))
+    return ValidationResult(
+        is_valid=len(violations) == 0,
+        issues=[issue for _, issue in violations],
+        violated_rule_ids=[rule_id for rule_id, _ in violations],
+    )

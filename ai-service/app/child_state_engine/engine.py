@@ -45,19 +45,24 @@ def _clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
 
 
-def decide_turn_outcome(state: ChildState, topic_id: int) -> TurnOutcome:
+def decide_turn_outcome(
+    state: ChildState,
+    topic_id: int,
+    rng: random.Random | None = None,
+) -> TurnOutcome:
+    rng = rng if rng is not None else random
     p_distracted = min(
         DISTRACTION_MAX_PROBABILITY,
         DISTRACTION_ATTENTION_WEIGHT * (1 - state.attention)
         + DISTRACTION_FATIGUE_WEIGHT * state.fatigue,
     )
-    if random.random() < p_distracted:
+    if rng.random() < p_distracted:
         return TurnOutcome.DISTRACTED
 
     p_clarification = CLARIFICATION_BASE_PROBABILITY
     if state.confidence < CLARIFICATION_LOW_CONFIDENCE_THRESHOLD:
         p_clarification += CLARIFICATION_LOW_CONFIDENCE_BONUS
-    if random.random() < p_clarification:
+    if rng.random() < p_clarification:
         return TurnOutcome.NEEDS_CLARIFICATION
 
     knowledge = state.knowledge_for(topic_id)
@@ -67,16 +72,21 @@ def decide_turn_outcome(state: ChildState, topic_id: int) -> TurnOutcome:
         - PERFORMANCE_FRUSTRATION_WEIGHT * state.frustration
         - PERFORMANCE_FATIGUE_WEIGHT * state.fatigue
     )
-    noise = random.uniform(-RANDOM_NOISE_RANGE, RANDOM_NOISE_RANGE)
+    noise = rng.uniform(-RANDOM_NOISE_RANGE, RANDOM_NOISE_RANGE)
     p_correct = _clamp(
         knowledge + performance_adjustment + noise,
         MIN_PROBABILITY_CORRECT,
         MAX_PROBABILITY_CORRECT,
     )
-    return TurnOutcome.CORRECT if random.random() < p_correct else TurnOutcome.INCORRECT
+    return TurnOutcome.CORRECT if rng.random() < p_correct else TurnOutcome.INCORRECT
 
 
-def apply_outcome(state: ChildState, topic_id: int, outcome: TurnOutcome) -> ChildState:
+def apply_outcome(
+    state: ChildState,
+    topic_id: int,
+    outcome: TurnOutcome,
+    rng: random.Random | None = None,
+) -> ChildState:
     """Təmiz funksiya: state + outcome -> yeni state. Giriş dəyişdirilmir."""
     new_state = state.model_copy(deep=True)
     new_state.turn_count += 1
