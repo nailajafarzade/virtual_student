@@ -11,6 +11,7 @@ from app.common.camel_model import CamelModel
 from app.curriculum.models import CurriculumTopicDTO
 from app.config import settings
 from app.teacher_nlp import analyze_teacher_text
+from app.rag import KnowledgeBase
 
 logger = logging.getLogger(__name__)
 
@@ -50,6 +51,19 @@ def child_turn(request: ChildTurnRequest) -> ChildTurnResponse:
             teacher_signal.intent, teacher_signal.confidence,
         )
 
+    facts: Optional[List[str]] = None
+    if settings.rag:
+        kb = KnowledgeBase.from_dir()
+        kb.embed_once()
+        query = f"{topic.name} {request.teacher_utterance}"
+        retrieved = kb.retrieve(query, top_k=2)
+        facts = [chunk.text for chunk, _, _ in retrieved]
+        logger.info(
+            "rag applied session=%s turn=%s chunk_ids=%s",
+            request.session_id, request.turn_sequence_no,
+            [chunk.id for chunk, _, _ in retrieved],
+        )
+
     outcome = decide_turn_outcome(
         current_state, topic.id,
         teacher_signal=teacher_signal,
@@ -57,7 +71,8 @@ def child_turn(request: ChildTurnRequest) -> ChildTurnResponse:
     updated_state = apply_outcome(current_state, topic.id, outcome)
 
     response_text, validation_passed = produce_child_response(
-        outcome, updated_state, topic, request.teacher_utterance, request.recent_turns
+        outcome, updated_state, topic, request.teacher_utterance, request.recent_turns,
+        facts=facts,
     )
 
     if not validation_passed:
