@@ -10,6 +10,7 @@ from app.child_state_engine.models import ChildState, TurnOutcome
 from app.common.camel_model import CamelModel
 from app.curriculum.models import CurriculumTopicDTO
 from app.config import settings
+from app.teacher_nlp import analyze_teacher_text
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +41,19 @@ def child_turn(request: ChildTurnRequest) -> ChildTurnResponse:
     current_state = request.current_state or ChildState()
     topic = request.curriculum_topic
 
-    outcome = decide_turn_outcome(current_state, topic.id)
+    teacher_signal = None
+    if settings.teacher_nlp:
+        teacher_signal = analyze_teacher_text(request.teacher_utterance)
+        logger.info(
+            "teacher_nlp applied session=%s turn=%s intent=%s confidence=%s",
+            request.session_id, request.turn_sequence_no,
+            teacher_signal.intent, teacher_signal.confidence,
+        )
+
+    outcome = decide_turn_outcome(
+        current_state, topic.id,
+        teacher_signal=teacher_signal,
+    )
     updated_state = apply_outcome(current_state, topic.id, outcome)
 
     response_text, validation_passed = produce_child_response(

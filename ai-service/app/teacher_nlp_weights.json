@@ -1,0 +1,16 @@
+{
+  "_comment": "Teacher-NLP intent weights applied to the state engine when TEACHER_NLP=1. Values are additive probability deltas (clamped to [0,1]). Off by default via TEACHER_NLP=0.",
+  "intent_weights": {
+    "hint": {"correct_delta": 0.10},
+    "explanation": {"correct_delta": 0.10},
+    "encouragement": {"distracted_delta": -0.08},
+    "question": {},
+    "wrong_info": {},
+    "off_topic": {}
+  },
+  "rules": {
+    "number_word_confidence": 0.95,
+    "keyword_confidence": 0.85,
+    "fallback_confidence": 0.60
+  }
+}
