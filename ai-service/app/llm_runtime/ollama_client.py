@@ -16,26 +16,38 @@ class LlmGenerationError(Exception):
     """Ollama cavab verdi, amma generasiya uğursuz oldu və ya boş qayıtdı."""
 
 
+def build_options(
+    max_tokens: Optional[int] = None,
+    temperature: float = 0.7,
+    seed: Optional[int] = None,
+) -> dict:
+    options = {
+        "num_predict": max_tokens or settings.llm_max_tokens,
+        "temperature": temperature,
+        "stop": ["\nTeacher:", "\nChild:", "\n\n"],
+    }
+    if settings.ollama_num_gpu is not None:
+        options["num_gpu"] = settings.ollama_num_gpu
+    if seed is not None:
+        options["seed"] = seed
+    return options
+
+
 def generate(
     prompt: str,
     system: Optional[str] = None,
     max_tokens: Optional[int] = None,
     temperature: float = 0.7,
+    seed: Optional[int] = None,
 ) -> str:
     payload = {
         "model": settings.ollama_model,
         "prompt": prompt,
         "stream": False,
-        "options": {
-            "num_predict": max_tokens or settings.llm_max_tokens,
-            "temperature": temperature,
-            "stop": ["\nTeacher:", "\nChild:", "\n\n"],
-        },
+        "options": build_options(max_tokens, temperature, seed),
     }
     if system:
         payload["system"] = system
-    if settings.ollama_num_gpu is not None:
-        payload["options"]["num_gpu"] = settings.ollama_num_gpu
 
     try:
         response = requests.post(

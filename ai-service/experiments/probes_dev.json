@@ -1,0 +1,254 @@
+[
+  {
+    "id": "count_1",
+    "skill": "C1",
+    "tutor_text": [
+      "How many apples are there? 🍎",
+      "Can you count the apples? 🍎 How many do you see?"
+    ],
+    "answer_int": 1
+  },
+  {
+    "id": "count_5",
+    "skill": "C1",
+    "tutor_text": [
+      "How many apples are there? 🍎 🍎 🍎 🍎 🍎",
+      "Can you count the apples? 🍎 🍎 🍎 🍎 🍎 How many do you see?"
+    ],
+    "answer_int": 5
+  },
+  {
+    "id": "count_6",
+    "skill": "C2",
+    "tutor_text": [
+      "How many apples are there? 🍎 🍎 🍎 🍎 🍎 🍎",
+      "Can you count the apples? 🍎 🍎 🍎 🍎 🍎 🍎 How many do you see?"
+    ],
+    "answer_int": 6
+  },
+  {
+    "id": "count_10",
+    "skill": "C2",
+    "tutor_text": [
+      "How many apples are there? 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎",
+      "Can you count the apples? 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 🍎 How many do you see?"
+    ],
+    "answer_int": 10
+  },
+  {
+    "id": "add_1_2",
+    "skill": "A1",
+    "tutor_text": [
+      "What is 1 + 2?",
+      "How many are 1 and 2 altogether?"
+    ],
+    "answer_int": 3
+  },
+  {
+    "id": "add_1_4",
+    "skill": "A1",
+    "tutor_text": [
+      "What is 1 + 4?",
+      "How many are 1 and 4 altogether?"
+    ],
+    "answer_int": 5
+  },
+  {
+    "id": "add_1_5",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 1 + 5?",
+      "How many are 1 and 5 altogether?"
+    ],
+    "answer_int": 6
+  },
+  {
+    "id": "add_1_6",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 1 + 6?",
+      "How many are 1 and 6 altogether?"
+    ],
+    "answer_int": 7
+  },
+  {
+    "id": "add_2_1",
+    "skill": "A1",
+    "tutor_text": [
+      "What is 2 + 1?",
+      "How many are 2 and 1 altogether?"
+    ],
+    "answer_int": 3
+  },
+  {
+    "id": "add_2_3",
+    "skill": "A1",
+    "tutor_text": [
+      "What is 2 + 3?",
+      "How many are 2 and 3 altogether?"
+    ],
+    "answer_int": 5
+  },
+  {
+    "id": "add_2_4",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 2 + 4?",
+      "How many are 2 and 4 altogether?"
+    ],
+    "answer_int": 6
+  },
+  {
+    "id": "add_2_5",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 2 + 5?",
+      "How many are 2 and 5 altogether?"
+    ],
+    "answer_int": 7
+  },
+  {
+    "id": "add_2_6",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 2 + 6?",
+      "How many are 2 and 6 altogether?"
+    ],
+    "answer_int": 8
+  },
+  {
+    "id": "add_2_8",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 2 + 8?",
+      "How many are 2 and 8 altogether?"
+    ],
+    "answer_int": 10
+  },
+  {
+    "id": "add_3_2",
+    "skill": "A1",
+    "tutor_text": [
+      "What is 3 + 2?",
+      "How many are 3 and 2 altogether?"
+    ],
+    "answer_int": 5
+  },
+  {
+    "id": "add_3_4",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 3 + 4?",
+      "How many are 3 and 4 altogether?"
+    ],
+    "answer_int": 7
+  },
+  {
+    "id": "add_3_7",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 3 + 7?",
+      "How many are 3 and 7 altogether?"
+    ],
+    "answer_int": 10
+  },
+  {
+    "id": "add_4_1",
+    "skill": "A1",
+    "tutor_text": [
+      "What is 4 + 1?",
+      "How many are 4 and 1 altogether?"
+    ],
+    "answer_int": 5
+  },
+  {
+    "id": "add_4_2",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 4 + 2?",
+      "How many are 4 and 2 altogether?"
+    ],
+    "answer_int": 6
+  },
+  {
+    "id": "add_4_3",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 4 + 3?",
+      "How many are 4 and 3 altogether?"
+    ],
+    "answer_int": 7
+  },
+  {
+    "id": "add_4_6",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 4 + 6?",
+      "How many are 4 and 6 altogether?"
+    ],
+    "answer_int": 10
+  },
+  {
+    "id": "add_5_1",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 5 + 1?",
+      "How many are 5 and 1 altogether?"
+    ],
+    "answer_int": 6
+  },
+  {
+    "id": "add_5_2",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 5 + 2?",
+      "How many are 5 and 2 altogether?"
+    ],
+    "answer_int": 7
+  },
+  {
+    "id": "add_6_1",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 6 + 1?",
+      "How many are 6 and 1 altogether?"
+    ],
+    "answer_int": 7
+  },
+  {
+    "id": "add_6_2",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 6 + 2?",
+      "How many are 6 and 2 altogether?"
+    ],
+    "answer_int": 8
+  },
+  {
+    "id": "add_6_4",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 6 + 4?",
+      "How many are 6 and 4 altogether?"
+    ],
+    "answer_int": 10
+  },
+  {
+    "id": "add_7_3",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 7 + 3?",
+      "How many are 7 and 3 altogether?"
+    ],
+    "answer_int": 10
+  },
+  {
+    "id": "add_8_2",
+    "skill": "A2",
+    "tutor_text": [
+      "What is 8 + 2?",
+      "How many are 8 and 2 altogether?"
+    ],
+    "answer_int": 10
+  }
+]

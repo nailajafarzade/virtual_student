@@ -1,6 +1,8 @@
 import random
+from typing import Any, Dict, Optional
 
 from app.child_state_engine.models import ChildState, EmotionalState, TurnOutcome
+from app.teacher_nlp import TeacherSignal, apply_nlp_to_engine
 
 DISTRACTION_ATTENTION_WEIGHT = 0.4
 DISTRACTION_FATIGUE_WEIGHT = 0.25
@@ -45,19 +47,31 @@ def _clamp(value: float, low: float = 0.0, high: float = 1.0) -> float:
     return max(low, min(high, value))
 
 
-def decide_turn_outcome(state: ChildState, topic_id: int) -> TurnOutcome:
+def decide_turn_outcome(
+    state: ChildState,
+    topic_id: int,
+    rng: random.Random | None = None,
+    teacher_signal: Optional[TeacherSignal] = None,
+    nlp_weights: Optional[Dict[str, Any]] = None,
+) -> TurnOutcome:
+    rng = rng if rng is not None else random
     p_distracted = min(
         DISTRACTION_MAX_PROBABILITY,
         DISTRACTION_ATTENTION_WEIGHT * (1 - state.attention)
         + DISTRACTION_FATIGUE_WEIGHT * state.fatigue,
     )
-    if random.random() < p_distracted:
+    # Teacher NLP: encouragement lowers the chance of distraction.
+    if teacher_signal is not None and teacher_signal.intent == "encouragement":
+        p_distracted, _ = apply_nlp_to_engine(
+            teacher_signal, 0.0, p_distracted, weights=nlp_weights
+        )
+    if rng.random() < p_distracted:
         return TurnOutcome.DISTRACTED
 
     p_clarification = CLARIFICATION_BASE_PROBABILITY
     if state.confidence < CLARIFICATION_LOW_CONFIDENCE_THRESHOLD:
         p_clarification += CLARIFICATION_LOW_CONFIDENCE_BONUS
-    if random.random() < p_clarification:
+    if rng.random() < p_clarification:
         return TurnOutcome.NEEDS_CLARIFICATION
 
     knowledge = state.knowledge_for(topic_id)
@@ -67,16 +81,26 @@ def decide_turn_outcome(state: ChildState, topic_id: int) -> TurnOutcome:
         - PERFORMANCE_FRUSTRATION_WEIGHT * state.frustration
         - PERFORMANCE_FATIGUE_WEIGHT * state.fatigue
     )
-    noise = random.uniform(-RANDOM_NOISE_RANGE, RANDOM_NOISE_RANGE)
+    noise = rng.uniform(-RANDOM_NOISE_RANGE, RANDOM_NOISE_RANGE)
     p_correct = _clamp(
         knowledge + performance_adjustment + noise,
         MIN_PROBABILITY_CORRECT,
         MAX_PROBABILITY_CORRECT,
     )
-    return TurnOutcome.CORRECT if random.random() < p_correct else TurnOutcome.INCORRECT
+    # Teacher NLP: hint or explanation raises the chance of "correct".
+    if teacher_signal is not None and teacher_signal.intent in ("hint", "explanation"):
+        p_correct, _ = apply_nlp_to_engine(
+            teacher_signal, p_correct, 0.0, weights=nlp_weights
+        )
+    return TurnOutcome.CORRECT if rng.random() < p_correct else TurnOutcome.INCORRECT
 
 
-def apply_outcome(state: ChildState, topic_id: int, outcome: TurnOutcome) -> ChildState:
+def apply_outcome(
+    state: ChildState,
+    topic_id: int,
+    outcome: TurnOutcome,
+    rng: random.Random | None = None,
+) -> ChildState:
     """Təmiz funksiya: state + outcome -> yeni state. Giriş dəyişdirilmir."""
     new_state = state.model_copy(deep=True)
     new_state.turn_count += 1
