@@ -1,3 +1,9 @@
+---
+title: Virtual Student AI Service
+sdk: docker
+app_port: 7860
+---
+
 # Running the AI service locally
 
 Spring Boot calls `http://localhost:8000/internal/child-turn`. The frontend calls
