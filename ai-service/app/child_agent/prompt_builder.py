@@ -4,7 +4,6 @@ from app.child_agent.models import ConversationTurn
 from app.child_state_engine.models import ChildState, EmotionalState, TurnOutcome
 from app.curriculum.models import CurriculumTopicDTO
 from app.experiment.config import ExperimentConfig
-
 SYSTEM_PREAMBLE = (
     "You are simulating the speech of a real 5-to-6-year-old preschool child "
     "during a one-on-one math lesson, for a teacher-training tool. Reply with "
@@ -58,11 +57,18 @@ def build_prompt(
     correction_notes: Optional[List[str]] = None,
     history: Optional[List[ConversationTurn]] = None,
     config: Optional[ExperimentConfig] = None,
+    facts: Optional[List[str]] = None,
 ) -> str:
     if config is not None and not config.use_outcome_prompt:
         return f'You are a 5-to-6-year-old child.\n\nTeacher just said: "{teacher_utterance}"'
 
     lines = [f"Topic: {topic.name} — {topic.objective}"]
+
+    if facts:
+        lines.append("")
+        lines.append("Facts:")
+        for fact in facts:
+            lines.append(f"- {fact}")
 
     recent = (history or [])[-MAX_HISTORY_TURNS:]
     if recent:

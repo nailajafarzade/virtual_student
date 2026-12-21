@@ -1,6 +1,8 @@
 import random
+from typing import Any, Dict, Optional
 
 from app.child_state_engine.models import ChildState, EmotionalState, TurnOutcome
+from app.teacher_nlp import TeacherSignal, apply_nlp_to_engine
 
 DISTRACTION_ATTENTION_WEIGHT = 0.4
 DISTRACTION_FATIGUE_WEIGHT = 0.25
@@ -49,6 +51,8 @@ def decide_turn_outcome(
     state: ChildState,
     topic_id: int,
     rng: random.Random | None = None,
+    teacher_signal: Optional[TeacherSignal] = None,
+    nlp_weights: Optional[Dict[str, Any]] = None,
 ) -> TurnOutcome:
     rng = rng if rng is not None else random
     p_distracted = min(
@@ -56,6 +60,11 @@ def decide_turn_outcome(
         DISTRACTION_ATTENTION_WEIGHT * (1 - state.attention)
         + DISTRACTION_FATIGUE_WEIGHT * state.fatigue,
     )
+    # Teacher NLP: encouragement lowers the chance of distraction.
+    if teacher_signal is not None and teacher_signal.intent == "encouragement":
+        _, p_distracted = apply_nlp_to_engine(
+            teacher_signal, 0.0, p_distracted, weights=nlp_weights
+        )
     if rng.random() < p_distracted:
         return TurnOutcome.DISTRACTED
 
@@ -78,6 +87,11 @@ def decide_turn_outcome(
         MIN_PROBABILITY_CORRECT,
         MAX_PROBABILITY_CORRECT,
     )
+    # Teacher NLP: hint or explanation raises the chance of "correct".
+    if teacher_signal is not None and teacher_signal.intent in ("hint", "explanation"):
+        p_correct, _ = apply_nlp_to_engine(
+            teacher_signal, p_correct, 0.0, weights=nlp_weights
+        )
     return TurnOutcome.CORRECT if rng.random() < p_correct else TurnOutcome.INCORRECT
 
 

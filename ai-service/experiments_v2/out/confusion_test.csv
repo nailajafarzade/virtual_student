@@ -1,0 +1,7 @@
+gold\pred,hint,explanation,encouragement,question,wrong_info,off_topic
+hint,6,0,0,0,0,4
+explanation,0,8,1,0,0,1
+encouragement,0,0,6,0,0,4
+question,0,0,0,10,0,0
+wrong_info,0,0,0,0,10,0
+off_topic,0,0,0,1,0,9

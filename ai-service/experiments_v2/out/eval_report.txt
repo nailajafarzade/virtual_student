@@ -1,0 +1,70 @@
+============================================================
+TEACHER-NLP EVALUATION REPORT
+============================================================
+
+Weights file: C:\Users\Naila\Desktop\myprojects\virtual_student\ai-service\app\teacher_nlp_weights.json
+Weights SHA256: 39b77fa87a505b76bdcf582866d9810ca59a3d597d320b1139198f0238d6cc81
+
+----------------------------------------
+DEV SET
+----------------------------------------
+Messages: 60
+Accuracy: 0.9500
+Number extraction: 17/19 = 0.8947
+Method usage: {'rules': 58, 'tfidf': 2}
+
+Engine-effect accuracy:
+  boost_correct: 0.9500
+  reduce_distracted: 1.0000
+  no_effect: 0.9667
+
+Per-intent:
+  hint           P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
+  explanation    P=1.0000 R=1.0000 F1=1.0000 (tp=10 fp=0 fn=0)
+  encouragement  P=0.9091 R=1.0000 F1=0.9524 (tp=10 fp=1 fn=0)
+  question       P=0.8333 R=1.0000 F1=0.9091 (tp=10 fp=2 fn=0)
+  wrong_info     P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
+  off_topic      P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
+
+----------------------------------------
+TEST SET
+----------------------------------------
+Messages: 60
+Accuracy: 0.8167
+Number extraction: 17/17 = 1.0000
+Method usage: {'rules': 58, 'tfidf': 2}
+
+Engine-effect accuracy:
+  boost_correct: 0.7000
+  reduce_distracted: 0.6000
+  no_effect: 1.0000
+
+Per-intent:
+  hint           P=1.0000 R=0.6000 F1=0.7500 (tp=6 fp=0 fn=4)
+  explanation    P=1.0000 R=0.8000 F1=0.8889 (tp=8 fp=0 fn=2)
+  encouragement  P=0.8571 R=0.6000 F1=0.7059 (tp=6 fp=1 fn=4)
+  question       P=0.9091 R=1.0000 F1=0.9524 (tp=10 fp=1 fn=0)
+  wrong_info     P=1.0000 R=1.0000 F1=1.0000 (tp=10 fp=0 fn=0)
+  off_topic      P=0.5000 R=0.9000 F1=0.6429 (tp=9 fp=9 fn=1)
+
+----------------------------------------
+TEST2 SET
+----------------------------------------
+Messages: 60
+Accuracy: 0.6000
+Number extraction: 31/31 = 1.0000
+Method usage: {'rules': 44, 'tfidf': 16}
+
+Engine-effect accuracy:
+  boost_correct: 0.6000
+  reduce_distracted: 0.6000
+  no_effect: 0.9333
+
+Per-intent:
+  hint           P=0.5714 R=0.4000 F1=0.4706 (tp=4 fp=3 fn=6)
+  explanation    P=0.7143 R=0.5000 F1=0.5882 (tp=5 fp=2 fn=5)
+  encouragement  P=1.0000 R=0.6000 F1=0.7500 (tp=6 fp=0 fn=4)
+  question       P=0.6923 R=0.9000 F1=0.7826 (tp=9 fp=4 fn=1)
+  wrong_info     P=0.4286 R=0.3000 F1=0.3529 (tp=3 fp=4 fn=7)
+  off_topic      P=0.4500 R=0.9000 F1=0.6000 (tp=9 fp=11 fn=1)
+
