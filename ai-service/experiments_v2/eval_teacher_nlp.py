@@ -25,7 +25,31 @@ if __package__ in (None, ""):
 
 from app.teacher_nlp import analyze_teacher_text
 
+BOOST_CORRECT_INTENTS = {"hint", "explanation"}
+REDUCE_DISTRACTED_INTENTS = {"encouragement"}
+NO_EFFECT_INTENTS = {"question", "wrong_info", "off_topic"}
+
 INTENTS = ["hint", "explanation", "encouragement", "question", "wrong_info", "off_topic"]
+
+
+def _engine_effect_accuracy(y_true: List[str], y_pred: List[str]) -> Dict[str, float]:
+    """Accuracy grouped by engine effect: boost_correct, reduce_distracted, no_effect."""
+    groups = {
+        "boost_correct": BOOST_CORRECT_INTENTS,
+        "reduce_distracted": REDUCE_DISTRACTED_INTENTS,
+        "no_effect": NO_EFFECT_INTENTS,
+    }
+    result: Dict[str, float] = {}
+    for group_name, group_intents in groups.items():
+        total = sum(1 for t in y_true if t in group_intents)
+        if total == 0:
+            result[group_name] = 0.0
+            continue
+        correct = sum(
+            1 for t, p in zip(y_true, y_pred) if t in group_intents and p in group_intents
+        )
+        result[group_name] = round(correct / total, 4)
+    return result
 
 
 def load_messages(path: Path) -> List[Dict[str, Any]]:
@@ -92,6 +116,7 @@ def evaluate(
                 number_correct += 1
 
     accuracy, per_intent, cm = _metrics(y_true, y_pred)
+    engine_effect = _engine_effect_accuracy(y_true, y_pred)
     number_accuracy = number_correct / number_total if number_total else 0.0
     weights_sha256 = hashlib.sha256(weights_path.read_bytes()).hexdigest()
 
@@ -107,6 +132,9 @@ def evaluate(
         f.write("\nMethod usage:\n")
         for method in sorted(method_counts):
             f.write(f"  {method}: {method_counts[method]}\n")
+        f.write("\nEngine-effect accuracy:\n")
+        for group_name, acc in engine_effect.items():
+            f.write(f"  {group_name}: {acc:.4f}\n")
         f.write("\nPer-intent metrics:\n")
         for intent in INTENTS:
             m = per_intent[intent]
@@ -138,6 +166,7 @@ def evaluate(
         "number_correct": number_correct,
         "number_total": number_total,
         "method_counts": dict(method_counts),
+        "engine_effect": engine_effect,
         "weights_sha256": weights_sha256,
         "per_intent": per_intent,
     }
@@ -150,9 +179,11 @@ def main() -> int:
 
     dev = load_messages(base / "teacher_messages_dev.json")
     test = load_messages(base / "teacher_messages_test.json")
+    test2 = load_messages(base / "teacher_messages_test2.json")
 
     dev_result = evaluate(dev, "dev", out_dir, weights_path)
     test_result = evaluate(test, "test", out_dir, weights_path)
+    test2_result = evaluate(test2, "test2", out_dir, weights_path)
 
     report_path = out_dir / "eval_report.txt"
     with open(report_path, "w", encoding="utf-8") as f:
@@ -162,7 +193,7 @@ def main() -> int:
         f.write(f"Weights file: {weights_path}\n")
         f.write(f"Weights SHA256: {dev_result['weights_sha256']}\n\n")
 
-        for label, result in (("DEV", dev_result), ("TEST", test_result)):
+        for label, result in (("DEV", dev_result), ("TEST", test_result), ("TEST2", test2_result)):
             f.write("-" * 40 + "\n")
             f.write(f"{label} SET\n")
             f.write("-" * 40 + "\n")
@@ -170,6 +201,9 @@ def main() -> int:
             f.write(f"Accuracy: {result['accuracy']:.4f}\n")
             f.write(f"Number extraction: {result['number_correct']}/{result['number_total']} = {result['number_accuracy']:.4f}\n")
             f.write(f"Method usage: {result['method_counts']}\n")
+            f.write("\nEngine-effect accuracy:\n")
+            for group_name, acc in result["engine_effect"].items():
+                f.write(f"  {group_name}: {acc:.4f}\n")
             f.write("\nPer-intent:\n")
             for intent in INTENTS:
                 m = result["per_intent"][intent]
@@ -184,6 +218,7 @@ def main() -> int:
     print(f"  Accuracy: {dev_result['accuracy']:.4f}")
     print(f"  Number extraction: {dev_result['number_correct']}/{dev_result['number_total']} = {dev_result['number_accuracy']:.4f}")
     print(f"  Method usage: {dev_result['method_counts']}")
+    print(f"  Engine-effect accuracy: {dev_result['engine_effect']}")
     print(f"  Weights SHA256: {dev_result['weights_sha256']}")
 
     print("\n=== TEST RESULTS ===")
@@ -191,7 +226,16 @@ def main() -> int:
     print(f"  Accuracy: {test_result['accuracy']:.4f}")
     print(f"  Number extraction: {test_result['number_correct']}/{test_result['number_total']} = {test_result['number_accuracy']:.4f}")
     print(f"  Method usage: {test_result['method_counts']}")
+    print(f"  Engine-effect accuracy: {test_result['engine_effect']}")
     print(f"  Weights SHA256: {test_result['weights_sha256']}")
+
+    print("\n=== TEST2 RESULTS ===")
+    print(f"  Messages: {test2_result['messages']}")
+    print(f"  Accuracy: {test2_result['accuracy']:.4f}")
+    print(f"  Number extraction: {test2_result['number_correct']}/{test2_result['number_total']} = {test2_result['number_accuracy']:.4f}")
+    print(f"  Method usage: {test2_result['method_counts']}")
+    print(f"  Engine-effect accuracy: {test2_result['engine_effect']}")
+    print(f"  Weights SHA256: {test2_result['weights_sha256']}")
 
     print(f"\nOutputs written to {out_dir}")
     return 0

@@ -170,7 +170,44 @@ def test_apply_nlp_to_engine_clamps():
     p_c, p_d = apply_nlp_to_engine(
         TeacherSignal(intent="encouragement", confidence=1.0, method="rules"), 0.5, 0.02
     )
-    assert p_d == 0.0
+    assert abs(p_d - 0.01) < 1e-9
+
+
+def test_encouragement_reduces_distracted_regression():
+    """Regression test: encouragement must lower distracted rate (tuple-order bug).
+
+    Uses the same state setup as experiments_v2/sim_engine_teacher.py.
+    Runs 5000 seeded turns with no signal and 5000 with an encouragement signal
+    (same seeds). Asserts the DISTRACTED rate with the signal is > 0 and is
+    between 40% and 60% of the no-signal rate.
+    """
+    state = ChildState(attention=0.5, fatigue=0.1, confidence=0.5)
+    signal = TeacherSignal(
+        intent="encouragement", numbers_mentioned=[], confidence=0.9, method="rules"
+    )
+    n = 5000
+
+    base_distracted = 0
+    boosted_distracted = 0
+    for seed in range(n):
+        rng = random.Random(seed)
+        if decide_turn_outcome(state, 1, rng=rng) == TurnOutcome.DISTRACTED:
+            base_distracted += 1
+    for seed in range(n):
+        rng = random.Random(seed)
+        if decide_turn_outcome(
+            state, 1, rng=rng, teacher_signal=signal
+        ) == TurnOutcome.DISTRACTED:
+            boosted_distracted += 1
+
+    base_rate = base_distracted / n
+    boosted_rate = boosted_distracted / n
+    assert boosted_rate > 0, f"boosted distracted rate is 0 (base_rate={base_rate})"
+    ratio = boosted_rate / base_rate if base_rate > 0 else 0.0
+    assert 0.40 <= ratio <= 0.60, (
+        f"encouragement distracted ratio {ratio:.3f} not in [0.40, 0.60] "
+        f"(base_rate={base_rate:.4f}, boosted_rate={boosted_rate:.4f})"
+    )
 
 
 if __name__ == "__main__":

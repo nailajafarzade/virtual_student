@@ -6,8 +6,8 @@ explanation,no_signal,2109,4928,605,2358,0.210900,0.492800,0.060500,0.235800,
 explanation,with_signal,2825,4212,605,2358,0.282500,0.421200,0.060500,0.235800,
 explanation,diff_correct_rate,,,,,,,,,0.071600
 encouragement,no_signal,2109,4928,605,2358,0.210900,0.492800,0.060500,0.235800,
-encouragement,with_signal,2812,6397,791,0,0.281200,0.639700,0.079100,0.000000,
-encouragement,diff_correct_rate,,,,,,,,,0.070300
+encouragement,with_signal,2424,5648,699,1229,0.242400,0.564800,0.069900,0.122900,
+encouragement,diff_correct_rate,,,,,,,,,0.031500
 question,no_signal,2109,4928,605,2358,0.210900,0.492800,0.060500,0.235800,
 question,with_signal,2109,4928,605,2358,0.210900,0.492800,0.060500,0.235800,
 question,diff_correct_rate,,,,,,,,,0.000000

@@ -1,9 +1,9 @@
 {
-  "_comment": "Teacher-NLP intent weights applied to the state engine when TEACHER_NLP=1. Values are additive probability deltas (clamped to [0,1]). Off by default via TEACHER_NLP=0.",
+  "_comment": "Teacher-NLP intent weights applied to the state engine when TEACHER_NLP=1. hint/explanation add a delta to p_correct; encouragement multiplies p_distracted by a fraction. Off by default via TEACHER_NLP=0.",
   "intent_weights": {
     "hint": {"correct_delta": 0.10},
     "explanation": {"correct_delta": 0.10},
-    "encouragement": {"distracted_delta": -0.08},
+    "encouragement": {"distracted_multiplier": 0.50},
     "question": {},
     "wrong_info": {},
     "off_topic": {}

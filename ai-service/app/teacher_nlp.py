@@ -92,23 +92,32 @@ def _extract_numbers(text: str) -> List[int]:
 def _rule_based_intent(text: str) -> Tuple[Optional[str], float]:
     """Return (intent, confidence) from keyword rules, or (None, 0.0) if unsure."""
     normalized = _normalize(text)
+    words = set(_WORD_RE.findall(normalized))
+    has_lesson_words = bool(words & set(_MATH_WORDS))
 
-    # Strong phrase match takes precedence.
-    for intent, phrases in _INTENT_KEYWORDS.items():
-        if not phrases:
-            continue
+    # Strong phrase match takes precedence (encouragement, wrong_info, hint,
+    # explanation — original dict order, minus question/off_topic). Question is
+    # handled separately after the off_topic check so that "That's right, well
+    # done!" is encouragement, not off_topic, and "Do you like pizza?" with no
+    # lesson words is off_topic, not question.
+    for intent in ("encouragement", "wrong_info", "hint", "explanation"):
+        phrases = _INTENT_KEYWORDS[intent]
         if any(phrase in normalized for phrase in phrases):
-            confidence = 0.9 if intent != "off_topic" else 0.5
-            return intent, confidence
+            return intent, 0.9
 
-    # Question mark is a strong question signal.
+    # If there are no lesson words (numbers, count, add, plus, minus, how many,
+    # shape, color, etc.), the message is off_topic even if it contains "?".
+    if words and not has_lesson_words:
+        return "off_topic", 0.85
+
+    # A trailing "?" with lesson words usually means question.
     if text.strip().endswith("?"):
         return "question", 0.85
 
-    # No math-ish content and no keyword match -> off_topic is plausible.
-    words = set(_WORD_RE.findall(normalized))
-    if words and not (words & set(_MATH_WORDS)):
-        return "off_topic", 0.6
+    # Question keywords with lesson words but no "?".
+    for phrase in _INTENT_KEYWORDS["question"]:
+        if phrase in normalized:
+            return "question", 0.8
 
     return None, 0.0
 
@@ -291,9 +300,13 @@ def apply_nlp_to_engine(
         if isinstance(delta, (int, float)):
             new_p_correct = min(1.0, max(0.0, p_correct + float(delta)))
     elif signal.intent == "encouragement":
-        delta = entry.get("distracted_delta", 0.0)
-        if isinstance(delta, (int, float)):
-            new_p_distracted = min(1.0, max(0.0, p_distracted + float(delta)))
+        multiplier = entry.get("distracted_multiplier", None)
+        if multiplier is not None and isinstance(multiplier, (int, float)):
+            new_p_distracted = min(1.0, max(0.0, p_distracted * float(multiplier)))
+        else:
+            delta = entry.get("distracted_delta", 0.0)
+            if isinstance(delta, (int, float)):
+                new_p_distracted = min(1.0, max(0.0, p_distracted + float(delta)))
 
     logger.info(
         "teacher_nlp applied intent=%s p_correct=%s p_distracted=%s",

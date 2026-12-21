@@ -20,7 +20,9 @@ if __package__ in (None, ""):
 
 from app.child_state_engine.engine import decide_turn_outcome
 from app.child_state_engine.models import ChildState, TurnOutcome
-from app.teacher_nlp import TeacherSignal
+from app.teacher_nlp import TeacherSignal, load_nlp_weights
+
+NLP_WEIGHTS = load_nlp_weights(Path(__file__).resolve().parents[1] / "app" / "teacher_nlp_weights.json")
 
 INTENTS: List[str] = ["hint", "explanation", "encouragement", "question", "wrong_info", "off_topic"]
 N = 10000
@@ -36,7 +38,7 @@ def run_sim(intent: str, signal: TeacherSignal | None, n: int = N) -> Dict[str, 
     counts: Dict[str, int] = defaultdict(int)
     for seed in range(n):
         rng = random.Random(seed)
-        outcome = decide_turn_outcome(BASE_STATE, TOPIC_ID, rng=rng, teacher_signal=signal)
+        outcome = decide_turn_outcome(BASE_STATE, TOPIC_ID, rng=rng, teacher_signal=signal, nlp_weights=NLP_WEIGHTS)
         counts[outcome.value] += 1
     return dict(counts)
 

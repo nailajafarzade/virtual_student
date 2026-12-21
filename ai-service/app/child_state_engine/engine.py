@@ -62,7 +62,7 @@ def decide_turn_outcome(
     )
     # Teacher NLP: encouragement lowers the chance of distraction.
     if teacher_signal is not None and teacher_signal.intent == "encouragement":
-        p_distracted, _ = apply_nlp_to_engine(
+        _, p_distracted = apply_nlp_to_engine(
             teacher_signal, 0.0, p_distracted, weights=nlp_weights
         )
     if rng.random() < p_distracted:
