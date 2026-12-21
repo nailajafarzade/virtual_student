@@ -16,7 +16,7 @@ import logging
 import math
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
@@ -34,6 +34,8 @@ _INTENT_KEYWORDS: Dict[str, Tuple[str, ...]] = {
         "you got it", "excellent", "good try", "nice try", "you can do it",
         "great thinking", "well tried", "way to go", "awesome", "fantastic",
         "keep going", "proud of you", "brilliant", "superb",
+        "great effort", "super job", "super work", "wonderful",
+        "getting better", "keep practicing", "keep it up",
     ),
     "wrong_info": (
         "no", "not", "incorrect", "wrong", "that's wrong", "that is wrong",
@@ -42,10 +44,12 @@ _INTENT_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     "hint": (
         "hint", "clue", "try", "think", "consider", "what if", "maybe",
         "perhaps", "could it be", "take a look",
+        "look at", "tip", "might be", "a small tip",
     ),
     "explanation": (
         "because", "explain", "means", "that is", "in other words", "let me show",
-        "the answer is", "it equals", "here is how", "notice that",
+        "the answer is", "answer is", "it equals", "here is how", "here's how",
+        "notice that",
     ),
     "question": (
         "how many", "what", "why", "how", "can you", "do you", "are there",
@@ -54,12 +58,31 @@ _INTENT_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     "off_topic": (),
 }
 
+# Interrogative openers (question words and auxiliary verbs). An utterance is
+# only treated as a direct question when it OPENS with one of these (or with
+# ``how many``). Question words like ``what``/``how``/``which`` that appear
+# mid-sentence inside a statement do NOT by themselves make it a question.
+_QUESTION_OPENERS = (
+    "what", "why", "how", "which", "who", "where", "when",
+    "can", "could", "would", "will", "should", "may", "might",
+    "do", "does", "did", "is", "are", "was", "were", "has", "have",
+)
+
+# A trailing tag question after a comma, e.g. "..., right?", "..., is it?".
+# By itself it must not decide the intent.
+_TAG_QUESTION_RE = re.compile(
+    r",\s*(?:right|correct|ok|okay|true|is it|aren't they|isn't it|don't you|can you)\s*\?\s*$",
+    re.IGNORECASE,
+)
+
 _MATH_WORDS = (
     "count", "number", "plus", "minus", "add", "subtract", "total", "sum",
     "times", "multiply", "divide", "equal", "shape", "circle", "square",
     "triangle", "color", "red", "blue", "green", "yellow", "apple", "apples",
+    "orange", "oranges", "banana", "bananas", "group", "groups", "block",
+    "blocks", "object", "objects",
     "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten", "how many",
+    "ten",
 )
 
 _NUMBER_WORDS = {
@@ -70,6 +93,7 @@ _NUMBER_WORDS = {
 }
 
 _DIGIT_RE = re.compile(r"\d+")
+_TOKEN_RE = re.compile(r"\d+|[a-z']+")
 _WORD_RE = re.compile(r"[a-z']+")
 
 
@@ -89,28 +113,51 @@ def _phrase_matches(phrase: str, normalized: str) -> bool:
 
 
 def _extract_numbers(text: str) -> List[int]:
-    """Numbers in digits and words, in order of appearance."""
-    numbers: List[int] = []
-    for match in _DIGIT_RE.finditer(text):
-        numbers.append(int(match.group()))
+    """Numbers in digits and words, in order of appearance in the text."""
     normalized = _normalize(text)
-    for word in _WORD_RE.findall(normalized):
-        if word in _NUMBER_WORDS:
-            numbers.append(_NUMBER_WORDS[word])
+    numbers: List[int] = []
+    for match in _TOKEN_RE.finditer(normalized):
+        token = match.group()
+        if token.isdigit():
+            numbers.append(int(token))
+        elif token in _NUMBER_WORDS:
+            numbers.append(_NUMBER_WORDS[token])
     return numbers
+
+
+def _starts_with_question_opener(normalized: str) -> bool:
+    """True if the normalized sentence opens with an interrogative word/auxiliary.
+
+    Only sentence-initial interrogatives count, so mid-sentence ``what``/``how``/
+    ``which`` inside a statement or explanation is not mistaken for a question.
+    ``how many`` is treated as a two-word opener.
+    """
+    tokens = _WORD_RE.findall(normalized)
+    if not tokens:
+        return False
+    first = tokens[0]
+    if first in _QUESTION_OPENERS:
+        return True
+    if len(tokens) >= 2 and tokens[0] == "how" and tokens[1] == "many":
+        return True
+    return False
 
 
 def _rule_based_intent(text: str) -> Tuple[Optional[str], float]:
     """Return (intent, confidence) from keyword rules, or (None, 0.0) if unsure."""
     normalized = _normalize(text)
+    stripped = text.strip()
     words = set(_WORD_RE.findall(normalized))
-    has_lesson_words = any(_phrase_matches(mw, normalized) for mw in _MATH_WORDS)
+    has_lesson_words = (
+        any(_phrase_matches(mw, normalized) for mw in _MATH_WORDS)
+        or bool(_DIGIT_RE.search(normalized))
+    )
 
     # Strong phrase match takes precedence (encouragement, wrong_info, hint,
-    # explanation — original dict order, minus question/off_topic). Question is
-    # handled separately after the off_topic check so that "That's right, well
-    # done!" is encouragement, not off_topic, and "Do you like pizza?" with no
-    # lesson words is off_topic, not question.
+    # explanation — original dict order, minus question/off_topic). These are
+    # checked before any generic question cue so that a correction, explanation
+    # or hint is not swallowed by the question bucket just because it contains
+    # a question word or ends with "?".
     for intent in ("encouragement", "wrong_info", "hint", "explanation"):
         phrases = _INTENT_KEYWORDS[intent]
         if any(_phrase_matches(phrase, normalized) for phrase in phrases):
@@ -121,14 +168,16 @@ def _rule_based_intent(text: str) -> Tuple[Optional[str], float]:
     if words and not has_lesson_words:
         return "off_topic", 0.85
 
-    # A trailing "?" with lesson words usually means question.
-    if text.strip().endswith("?"):
+    # A genuine direct question: opens with an interrogative word/auxiliary and
+    # ends with "?". A trailing tag question ("..., right?", "..., is it?") does
+    # not by itself decide the intent, and question words (what/how/which) that
+    # appear mid-sentence inside a statement do not make it a question.
+    if (
+        stripped.endswith("?")
+        and not _TAG_QUESTION_RE.search(stripped)
+        and _starts_with_question_opener(normalized)
+    ):
         return "question", 0.85
-
-    # Question keywords with lesson words but no "?".
-    for phrase in _INTENT_KEYWORDS["question"]:
-        if _phrase_matches(phrase, normalized):
-            return "question", 0.8
 
     return None, 0.0
 
@@ -179,6 +228,9 @@ def _tfidf_cosine_similarity(text: str, prototype: str) -> float:
     return dot / (norm1 * norm2)
 
 
+_PROTOTYPE_EMBEDDING_CACHE: Dict[str, List[float]] = {}
+
+
 def _ollama_embedding(text: str) -> Optional[List[float]]:
     """Embed via Ollama /api/embed (nomic-embed-text). None if unavailable."""
     try:
@@ -198,6 +250,16 @@ def _ollama_embedding(text: str) -> Optional[List[float]]:
         return None
 
 
+def _ollama_embedding_cached(text: str) -> Optional[List[float]]:
+    """Cached wrapper for prototype embeddings only (prototypes are fixed strings)."""
+    if text in _PROTOTYPE_EMBEDDING_CACHE:
+        return _PROTOTYPE_EMBEDDING_CACHE[text]
+    emb = _ollama_embedding(text)
+    if emb is not None:
+        _PROTOTYPE_EMBEDDING_CACHE[text] = emb
+    return emb
+
+
 def _cosine(a: List[float], b: List[float]) -> float:
     dot = sum(x * y for x, y in zip(a, b))
     na = math.sqrt(sum(x * x for x in a))
@@ -212,11 +274,11 @@ def _embedding_fallback_intent(text: str) -> Tuple[str, float, str]:
     text_emb = _ollama_embedding(text)
     method = "ollama_embedding" if text_emb is not None else "tfidf"
 
-    best_intent = "off_topic"
-    best_score = 0.0
+    best_intent: Optional[str] = None
+    best_score = -1.0
     for intent, prototype in _INTENT_PROTOTYPES.items():
         if method == "ollama_embedding" and text_emb is not None:
-            proto_emb = _ollama_embedding(prototype)
+            proto_emb = _ollama_embedding_cached(prototype)
             if proto_emb is None:
                 continue
             score = _cosine(text_emb, proto_emb)
@@ -225,6 +287,10 @@ def _embedding_fallback_intent(text: str) -> Tuple[str, float, str]:
         if score > best_score:
             best_score = score
             best_intent = intent
+
+    if best_intent is None:
+        best_intent = "off_topic"
+        best_score = 0.0
 
     confidence = min(max(best_score, 0.0), 1.0)
     return best_intent, confidence, method
@@ -324,4 +390,3 @@ def apply_nlp_to_engine(
         signal.intent, new_p_correct, new_p_distracted,
     )
     return new_p_correct, new_p_distracted
-

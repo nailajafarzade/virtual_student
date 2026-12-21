@@ -210,6 +210,44 @@ def test_encouragement_reduces_distracted_regression():
     )
 
 
+def test_strong_cues_win_before_question_cues():
+    """Strong wrong_info / hint / explanation cues are checked before the
+    generic question cues, so a correction or hint is not swallowed by
+    ``question`` just because it contains a question word or ends with "?"."""
+    with mock.patch("app.teacher_nlp._ollama_embedding", return_value=None):
+        assert (
+            analyze_teacher_text("No wait, what is the real answer?").intent
+            == "wrong_info"
+        )
+        assert (
+            analyze_teacher_text("Because seven minus two equals five, right?").intent
+            == "explanation"
+        )
+        assert (
+            analyze_teacher_text("Maybe try counting from the other end, ok?").intent
+            == "hint"
+        )
+
+
+def test_trailing_tag_question_does_not_make_it_a_question():
+    """A trailing tag question ("..., right?", "..., is it?") does not by
+    itself decide the intent."""
+    with mock.patch("app.teacher_nlp._ollama_embedding", return_value=None):
+        assert analyze_teacher_text("The total is ten, right?").intent != "question"
+        assert (
+            analyze_teacher_text("The blocks add up to eight, is it?").intent
+            != "question"
+        )
+
+
+def test_genuine_questions_still_detected():
+    """Genuine questions that open with an interrogative are still questions."""
+    with mock.patch("app.teacher_nlp._ollama_embedding", return_value=None):
+        assert analyze_teacher_text("How many blocks are in the box?").intent == "question"
+        assert analyze_teacher_text("What is seven plus two?").intent == "question"
+        assert analyze_teacher_text("Could you show me the total?").intent == "question"
+
+
 if __name__ == "__main__":
     import unittest
     unittest.main()
