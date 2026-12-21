@@ -24,9 +24,10 @@ def produce_child_response(
     topic: CurriculumTopicDTO,
     teacher_utterance: str,
     history: Optional[List[ConversationTurn]] = None,
+    facts: Optional[List[str]] = None,
 ) -> Tuple[str, bool]:
     """(response_text, validation_passed) qaytarır. validation_passed=False yalnız fallback işlədildikdə."""
-    result = produce_child_response_detailed(outcome, state, topic, teacher_utterance, history)
+    result = produce_child_response_detailed(outcome, state, topic, teacher_utterance, history, facts=facts)
     if result.validation_passed and result.final_text is not None:
         return result.final_text, True
     return generate_fallback_response(outcome), False
@@ -39,6 +40,7 @@ def produce_child_response_detailed(
     teacher_utterance: str,
     history: Optional[List[ConversationTurn]] = None,
     config: Optional[ExperimentConfig] = None,
+    facts: Optional[List[str]] = None,
 ) -> ChildTurnResult:
     experiment_config = config if config is not None else ExperimentConfig()
     started_at = time.perf_counter()
@@ -49,6 +51,7 @@ def produce_child_response_detailed(
         teacher_utterance,
         history=history,
         config=experiment_config,
+        facts=facts,
     )
     prompt_sha256 = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
     attempts: List[AttemptRecord] = []
