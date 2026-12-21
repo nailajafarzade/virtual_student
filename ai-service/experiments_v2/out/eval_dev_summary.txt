@@ -1,22 +1,22 @@
 Split: dev
 Messages: 60
-Accuracy: 0.8000
+Accuracy: 0.9500
 Number extraction accuracy: 0.8947 (17/19)
 Weights SHA256: 39b77fa87a505b76bdcf582866d9810ca59a3d597d320b1139198f0238d6cc81
 
 Method usage:
-  rules: 56
-  tfidf: 4
+  rules: 58
+  tfidf: 2
 
 Engine-effect accuracy:
-  boost_correct: 0.9000
+  boost_correct: 0.9500
   reduce_distracted: 1.0000
   no_effect: 0.9667
 
 Per-intent metrics:
   hint: P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
-  explanation: P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
+  explanation: P=1.0000 R=1.0000 F1=1.0000 (tp=10 fp=0 fn=0)
   encouragement: P=0.9091 R=1.0000 F1=0.9524 (tp=10 fp=1 fn=0)
-  question: P=0.5294 R=0.9000 F1=0.6667 (tp=9 fp=8 fn=1)
-  wrong_info: P=0.7500 R=0.9000 F1=0.8182 (tp=9 fp=3 fn=1)
-  off_topic: P=1.0000 R=0.2000 F1=0.3333 (tp=2 fp=0 fn=8)
+  question: P=0.8333 R=1.0000 F1=0.9091 (tp=10 fp=2 fn=0)
+  wrong_info: P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
+  off_topic: P=1.0000 R=0.9000 F1=0.9474 (tp=9 fp=0 fn=1)
