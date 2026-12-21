@@ -127,5 +127,49 @@ class PromptTest(unittest.TestCase):
         self.assertIn("Teacher: q9", prompt)
 
 
+class RagFactsTest(unittest.TestCase):
+
+    def test_rag_facts_reach_llm_prompt(self):
+        """Facts retrieved with RAG must be part of the prompt sent to the LLM."""
+        with mock.patch("app.api.child_turn.settings.rag", True), \
+             mock.patch("app.api.child_turn.settings.llm_enabled", True), \
+             mock.patch("app.api.child_turn.decide_turn_outcome",
+                        return_value=TurnOutcome.CORRECT), \
+             mock.patch("app.rag._ollama_embed", return_value=None), \
+             mock.patch("app.llm_runtime.ollama_client.generate",
+                        return_value="Five!") as gen:
+            resp = child_turn(_request("How many apples do you see?"))
+            self.assertEqual(resp.child_response_text, "Five!")
+            self.assertTrue(resp.validation_passed)
+            prompt = gen.call_args.args[0]
+            self.assertIn("Facts:", prompt)
+
+
+class RagCacheTest(unittest.TestCase):
+
+    def test_knowledge_base_is_cached_and_resettable(self):
+        from app.api import child_turn as ct
+
+        ct.reset_knowledge_base_cache()
+        self.assertIsNone(ct._knowledge_base)
+        try:
+            with mock.patch("app.api.child_turn.settings.rag", True), \
+                 mock.patch("app.api.child_turn.settings.llm_enabled", True), \
+                 mock.patch("app.api.child_turn.decide_turn_outcome",
+                            return_value=TurnOutcome.CORRECT), \
+                 mock.patch("app.rag._ollama_embed", return_value=None), \
+                 mock.patch("app.llm_runtime.ollama_client.generate",
+                            return_value="Five!"):
+                child_turn(_request("How many apples do you see?"))
+                first = ct._knowledge_base
+                self.assertIsNotNone(first)
+                child_turn(_request("How many apples do you see?"))
+                # Same KnowledgeBase instance reused on the second request.
+                self.assertIs(ct._knowledge_base, first)
+        finally:
+            ct.reset_knowledge_base_cache()
+        self.assertIsNone(ct._knowledge_base)
+
+
 if __name__ == "__main__":
     unittest.main()

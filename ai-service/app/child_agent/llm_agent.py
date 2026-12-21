@@ -33,8 +33,11 @@ def generate_child_response(
     history: Optional[List[ConversationTurn]] = None,
     config: Optional[ExperimentConfig] = None,
     seed: Optional[int] = None,
+    facts: Optional[List[str]] = None,
 ) -> str:
-    prompt = build_prompt(outcome, state, topic, teacher_utterance, correction_notes, history, config)
+    prompt = build_prompt(
+        outcome, state, topic, teacher_utterance, correction_notes, history, config, facts=facts
+    )
     if seed is None:
         raw = ollama_client.generate(prompt, system=SYSTEM_PREAMBLE)
     else:

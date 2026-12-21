@@ -31,7 +31,7 @@ RUN ollama serve & \
     done \
     && ollama pull llama3.2:3b \
     && ollama pull nomic-embed-text \
-    && kill $OLLAMA_PID 2>/dev/null || true \
+    && { kill $OLLAMA_PID 2>/dev/null || true; } \
     && chown -R appuser:appuser /home/appuser
 
 # Copy the ai-service code into /app

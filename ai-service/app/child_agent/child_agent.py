@@ -106,6 +106,7 @@ def produce_child_response_detailed(
                 history,
                 config=experiment_config,
                 seed=experiment_config.seed,
+                facts=facts,
             )
         except LlmUnavailableError as exc:
             logger.error("LLM unavailable: %s", exc)

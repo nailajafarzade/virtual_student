@@ -8,7 +8,22 @@ MAX_WORD_COUNT = 25
 MAX_CHAR_COUNT = 160
 DISTRACTED_MAX_WORD_COUNT = 8
 
-FORBIDDEN_WORDS = {"stupid", "hate", "kill", "die", "shut up", "dumb"}
+FORBIDDEN_WORDS = {
+    "stupid",
+    "hate",
+    "hates",
+    "hated",
+    "kill",
+    "killed",
+    "kills",
+    "killing",
+    "die",
+    "dies",
+    "died",
+    "dying",
+    "shut up",
+    "dumb",
+}
 
 CLARIFICATION_MARKERS = ("?", "say that again", "show me", "don't get", "dont get", "what do you mean")
 
@@ -34,7 +49,7 @@ def rule_max_length(text: str, outcome: TurnOutcome, topic: CurriculumTopicDTO, 
 def rule_forbidden_content(text: str, outcome: TurnOutcome, topic: CurriculumTopicDTO, state: ChildState) -> Optional[str]:
     lowered = text.lower()
     for word in FORBIDDEN_WORDS:
-        if word in lowered:
+        if _contains_phrase(lowered, word):
             return f"Response contains disallowed content ('{word}')."
     return None
 

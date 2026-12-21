@@ -35,6 +35,25 @@ class ChildTurnResponse(CamelModel):
     validation_passed: bool
 
 
+_knowledge_base: Optional[KnowledgeBase] = None
+
+
+def _get_knowledge_base() -> KnowledgeBase:
+    """Build the KnowledgeBase once and reuse it across requests."""
+    global _knowledge_base
+    if _knowledge_base is None:
+        kb = KnowledgeBase.from_dir()
+        kb.embed_once()
+        _knowledge_base = kb
+    return _knowledge_base
+
+
+def reset_knowledge_base_cache() -> None:
+    """Drop the cached KnowledgeBase so it is rebuilt on the next request (for tests)."""
+    global _knowledge_base
+    _knowledge_base = None
+
+
 @router.post("/internal/child-turn", response_model=ChildTurnResponse, response_model_by_alias=True)
 def child_turn(request: ChildTurnRequest) -> ChildTurnResponse:
     if not settings.llm_enabled:
@@ -53,8 +72,7 @@ def child_turn(request: ChildTurnRequest) -> ChildTurnResponse:
 
     facts: Optional[List[str]] = None
     if settings.rag:
-        kb = KnowledgeBase.from_dir()
-        kb.embed_once()
+        kb = _get_knowledge_base()
         query = f"{topic.name} {request.teacher_utterance}"
         retrieved = kb.retrieve(query, top_k=2)
         facts = [chunk.text for chunk, _, _ in retrieved]
