@@ -37,7 +37,7 @@ _INTENT_KEYWORDS: Dict[str, Tuple[str, ...]] = {
     ),
     "wrong_info": (
         "no", "not", "incorrect", "wrong", "that's wrong", "that is wrong",
-        "mistake", "actually", "no wait", "let's try again", "close", "almost",
+        "mistake", "actually", "no wait", "let's try again", "close", "almost there",
     ),
     "hint": (
         "hint", "clue", "try", "think", "consider", "what if", "maybe",
@@ -59,7 +59,7 @@ _MATH_WORDS = (
     "times", "multiply", "divide", "equal", "shape", "circle", "square",
     "triangle", "color", "red", "blue", "green", "yellow", "apple", "apples",
     "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-    "ten",
+    "ten", "how many",
 )
 
 _NUMBER_WORDS = {
@@ -75,6 +75,17 @@ _WORD_RE = re.compile(r"[a-z']+")
 
 def _normalize(text: str) -> str:
     return text.strip().lower()
+
+
+def _phrase_matches(phrase: str, normalized: str) -> bool:
+    """Return True if phrase appears as whole word(s) in normalized text.
+
+    Uses regex word boundaries so that e.g. ``no`` does not match inside
+    ``know`` or ``notice``, and ``almost`` does not match inside
+    ``almost there`` (use the full phrase instead).
+    """
+    pattern = r"\b" + re.escape(phrase) + r"\b"
+    return re.search(pattern, normalized) is not None
 
 
 def _extract_numbers(text: str) -> List[int]:
@@ -93,7 +104,7 @@ def _rule_based_intent(text: str) -> Tuple[Optional[str], float]:
     """Return (intent, confidence) from keyword rules, or (None, 0.0) if unsure."""
     normalized = _normalize(text)
     words = set(_WORD_RE.findall(normalized))
-    has_lesson_words = bool(words & set(_MATH_WORDS))
+    has_lesson_words = any(_phrase_matches(mw, normalized) for mw in _MATH_WORDS)
 
     # Strong phrase match takes precedence (encouragement, wrong_info, hint,
     # explanation — original dict order, minus question/off_topic). Question is
@@ -102,7 +113,7 @@ def _rule_based_intent(text: str) -> Tuple[Optional[str], float]:
     # lesson words is off_topic, not question.
     for intent in ("encouragement", "wrong_info", "hint", "explanation"):
         phrases = _INTENT_KEYWORDS[intent]
-        if any(phrase in normalized for phrase in phrases):
+        if any(_phrase_matches(phrase, normalized) for phrase in phrases):
             return intent, 0.9
 
     # If there are no lesson words (numbers, count, add, plus, minus, how many,
@@ -116,7 +127,7 @@ def _rule_based_intent(text: str) -> Tuple[Optional[str], float]:
 
     # Question keywords with lesson words but no "?".
     for phrase in _INTENT_KEYWORDS["question"]:
-        if phrase in normalized:
+        if _phrase_matches(phrase, normalized):
             return "question", 0.8
 
     return None, 0.0
