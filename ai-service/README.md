@@ -53,3 +53,14 @@ If port 8000 has no listener, Spring Boot returns HTTP 502 with the AI service
 error. Starting FastAPI addresses that local availability problem; a frontend
 change cannot start or repair a stopped server. Invalid or unavailable model
 responses return an error rather than a successful hardcoded reply.
+
+
+## Evaluation and limitations
+
+- Production uses the rule-based intent classifier.
+- On test2, excluding 10 false-statement items labelled wrong_info: rules 34/50 (68%). Full test2: 58%.
+- dev/test scores are optimistic (rules were tuned on them).
+- Experimental hybrid (rules + kNN), leave-one-source-out on test2: 38/50 (76%). Not integrated: small sample, no untouched test set.
+- Latency figures in out_compare are unreliable; do not cite them.
+- Limitations: keywords "no/not/close" over-trigger wrong_info; non-question turns still update child state; C0 ignores history.
+- Future work: a new blind test3 before changing the classifier.

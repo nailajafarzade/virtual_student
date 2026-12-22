@@ -1,0 +1,7 @@
+,,hint,explanation,encouragement,question,wrong_info,off_topic
+hint,27,2,0,0,1,0
+explanation,2,27,1,0,0,0
+encouragement,0,0,29,0,1,0
+question,7,6,0,13,3,1
+wrong_info,0,1,1,0,18,0
+off_topic,1,1,1,1,1,25

@@ -1,0 +1,97 @@
+========================================================================
+TEACHER-INTENT CLASSIFIER COMPARISON REPORT
+========================================================================
+
+Pool: dev=60 test=60 test2*=50 total=170  *10 test2 wrong_info excluded (not corrections)
+Intents: hint, explanation, encouragement, question, wrong_info, off_topic | CV folds=5 (seed=42) | kNN k=3 | LLM=llama3.2:3b (temp=0, seed=42) | embed=nomic-embed-text
+
+NOTES: A was tuned on part of this data (optimistic). D's rules are fixed/tuned on dev/test; LOSO with dev/test in train may benefit.
+
+------------------------------------------------------------------------
+A. analyze_teacher_text (baseline, no CV)
+------------------------------------------------------------------------
+  Messages=170 acc=0.8765 (149/170) lat=0.2645s
+  Engine-effect (overall): boost_correct=0.7833, reduce_distracted=0.9000
+  Per-source acc / boost / reduce_distracted:
+    dev: n=60 acc=0.9500 boost=0.9000 redistr=1.0000
+    test: n=60 acc=0.9667 boost=0.9000 redistr=1.0000
+    test2: n=50 acc=0.6800 boost=0.5500 redistr=0.7000
+  Per-intent P/R/F1 (overall):
+  hint           P=0.9565 R=0.7333 F1=0.8302 (tp=22 fp=1 fn=8)
+  explanation    P=0.9600 R=0.8000 F1=0.8727 (tp=24 fp=1 fn=6)
+  encouragement  P=0.9310 R=0.9000 F1=0.9153 (tp=27 fp=2 fn=3)
+  question       P=0.7179 R=0.9333 F1=0.8116 (tp=28 fp=11 fn=2)
+  wrong_info     P=0.8261 R=0.9500 F1=0.8837 (tp=19 fp=4 fn=1)
+  off_topic      P=0.9355 R=0.9667 F1=0.9508 (tp=29 fp=2 fn=1)
+  Confusion matrix: confusion_A.csv
+
+------------------------------------------------------------------------
+B. kNN over nomic-embed-text embeddings (5-fold CV)
+------------------------------------------------------------------------
+  Messages=170 acc=0.7353 (125/170) lat=0.0003s
+  Engine-effect (overall): boost_correct=0.8500, reduce_distracted=0.8667
+  Per-source acc / boost / reduce_distracted:
+    dev: n=60 acc=0.8167 boost=0.9000 redistr=1.0000
+    test: n=60 acc=0.7500 boost=0.7500 redistr=0.8000
+    test2: n=50 acc=0.6200 boost=0.9000 redistr=0.8000
+  Per-intent P/R/F1 (overall):
+  hint           P=0.6250 R=0.6667 F1=0.6452 (tp=20 fp=12 fn=10)
+  explanation    P=0.5946 R=0.7333 F1=0.6567 (tp=22 fp=15 fn=8)
+  encouragement  P=0.9630 R=0.8667 F1=0.9123 (tp=26 fp=1 fn=4)
+  question       P=0.7222 R=0.4333 F1=0.5417 (tp=13 fp=5 fn=17)
+  wrong_info     P=0.6333 R=0.9500 F1=0.7600 (tp=19 fp=11 fn=1)
+  off_topic      P=0.9615 R=0.8333 F1=0.8929 (tp=25 fp=1 fn=5)
+  Confusion matrix: confusion_B.csv
+
+------------------------------------------------------------------------
+C. llama3.2:3b few-shot, temp=0, seed=42 (5-fold CV)
+------------------------------------------------------------------------
+  Messages=170 acc=0.4647 (79/170) lat=0.2136s
+  Engine-effect (overall): boost_correct=0.9500, reduce_distracted=0.7667
+  Per-source acc / boost / reduce_distracted:
+    dev: n=60 acc=0.5000 boost=0.9500 redistr=0.8000
+    test: n=60 acc=0.4000 boost=0.9500 redistr=0.8000
+    test2: n=50 acc=0.5000 boost=0.9500 redistr=0.7000
+  Per-intent P/R/F1 (overall):
+  hint           P=0.2990 R=0.9667 F1=0.4567 (tp=29 fp=68 fn=1)
+  explanation    P=0.8333 R=0.1667 F1=0.2778 (tp=5 fp=1 fn=25)
+  encouragement  P=0.9200 R=0.7667 F1=0.8364 (tp=23 fp=2 fn=7)
+  question       P=0.3333 R=0.0333 F1=0.0606 (tp=1 fp=2 fn=29)
+  wrong_info     P=0.2857 R=0.2000 F1=0.2353 (tp=4 fp=10 fn=16)
+  off_topic      P=0.6800 R=0.5667 F1=0.6182 (tp=17 fp=8 fn=13)
+  Confusion matrix: confusion_C.csv
+
+------------------------------------------------------------------------
+D. hybrid: rules for encouragement/hint/explanation, else kNN (5-fold CV)
+------------------------------------------------------------------------
+  Messages=170 acc=0.8176 (139/170) lat=0.0003s
+  Engine-effect (overall): boost_correct=0.9667, reduce_distracted=0.9667
+  Per-source acc / boost / reduce_distracted:
+    dev: n=60 acc=0.8500 boost=1.0000 redistr=1.0000
+    test: n=60 acc=0.9000 boost=0.9000 redistr=1.0000
+    test2: n=50 acc=0.6800 boost=1.0000 redistr=0.9000
+  Per-intent P/R/F1 (overall):
+  hint           P=0.7297 R=0.9000 F1=0.8060 (tp=27 fp=10 fn=3)
+  explanation    P=0.7297 R=0.9000 F1=0.8060 (tp=27 fp=10 fn=3)
+  encouragement  P=0.9062 R=0.9667 F1=0.9355 (tp=29 fp=3 fn=1)
+  question       P=0.9286 R=0.4333 F1=0.5909 (tp=13 fp=1 fn=17)
+  wrong_info     P=0.7500 R=0.9000 F1=0.8182 (tp=18 fp=6 fn=2)
+  off_topic      P=0.9615 R=0.8333 F1=0.8929 (tp=25 fp=1 fn=5)
+  Confusion matrix: confusion_D.csv
+
+------------------------------------------------------------------------
+LEAVE-ONE-SOURCE-OUT (train on two, test on third)
+------------------------------------------------------------------------
+  Classifier B:
+    test on dev: n=60 acc=0.8333 boost=0.7000 redistr=1.0000
+    test on test: n=60 acc=0.8667 boost=0.9500 redistr=1.0000
+    test on test2: n=50 acc=0.6800 boost=0.9000 redistr=0.7000
+  Classifier C:
+    test on dev: n=60 acc=0.3833 boost=0.9500 redistr=0.7000
+    test on test: n=60 acc=0.4167 boost=0.9000 redistr=0.6000
+    test on test2: n=50 acc=0.4600 boost=1.0000 redistr=0.7000
+  Classifier D:
+    test on dev: n=60 acc=0.9500 boost=1.0000 redistr=1.0000
+    test on test: n=60 acc=0.8833 boost=0.9500 redistr=1.0000
+    test on test2: n=50 acc=0.7600 boost=1.0000 redistr=0.9000
+

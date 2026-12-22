@@ -1,0 +1,1767 @@
+{
+  "pool_sizes": {
+    "dev": 60,
+    "test": 60,
+    "test2_usable": 50,
+    "total": 170
+  },
+  "config": {
+    "seed": 42,
+    "n_folds": 5,
+    "k_neighbors": 3,
+    "llm_model": "llama3.2:3b",
+    "embed_model": "nomic-embed-text"
+  },
+  "note": "A tuned on part of this data (optimistic). D's rules fixed/tuned on dev/test.",
+  "results": {
+    "A": {
+      "overall": {
+        "n": 170,
+        "accuracy": 0.8765,
+        "correct": 149,
+        "per_intent": {
+          "hint": {
+            "precision": 0.9565,
+            "recall": 0.7333,
+            "f1": 0.8302,
+            "tp": 22,
+            "fp": 1,
+            "fn": 8
+          },
+          "explanation": {
+            "precision": 0.96,
+            "recall": 0.8,
+            "f1": 0.8727,
+            "tp": 24,
+            "fp": 1,
+            "fn": 6
+          },
+          "encouragement": {
+            "precision": 0.931,
+            "recall": 0.9,
+            "f1": 0.9153,
+            "tp": 27,
+            "fp": 2,
+            "fn": 3
+          },
+          "question": {
+            "precision": 0.7179,
+            "recall": 0.9333,
+            "f1": 0.8116,
+            "tp": 28,
+            "fp": 11,
+            "fn": 2
+          },
+          "wrong_info": {
+            "precision": 0.8261,
+            "recall": 0.95,
+            "f1": 0.8837,
+            "tp": 19,
+            "fp": 4,
+            "fn": 1
+          },
+          "off_topic": {
+            "precision": 0.9355,
+            "recall": 0.9667,
+            "f1": 0.9508,
+            "tp": 29,
+            "fp": 2,
+            "fn": 1
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.7833,
+          "reduce_distracted": 0.9
+        },
+        "mean_latency": 0.2645,
+        "invalid_count": 0
+      },
+      "by_source": {
+        "dev": {
+          "n": 60,
+          "accuracy": 0.95,
+          "correct": 57,
+          "per_intent": {
+            "hint": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "explanation": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "encouragement": {
+              "precision": 0.9091,
+              "recall": 1.0,
+              "f1": 0.9524,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0
+            },
+            "question": {
+              "precision": 0.8333,
+              "recall": 1.0,
+              "f1": 0.9091,
+              "tp": 10,
+              "fp": 2,
+              "fn": 0
+            },
+            "wrong_info": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            },
+            "off_topic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.9,
+            "reduce_distracted": 1.0
+          },
+          "mean_latency": 0.3932,
+          "invalid_count": 0
+        },
+        "test": {
+          "n": 60,
+          "accuracy": 0.9667,
+          "correct": 58,
+          "per_intent": {
+            "hint": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            },
+            "explanation": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            },
+            "encouragement": {
+              "precision": 0.9091,
+              "recall": 1.0,
+              "f1": 0.9524,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0
+            },
+            "question": {
+              "precision": 0.9091,
+              "recall": 1.0,
+              "f1": 0.9524,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0
+            },
+            "wrong_info": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.9,
+            "reduce_distracted": 1.0
+          },
+          "mean_latency": 0.0355,
+          "invalid_count": 0
+        },
+        "test2": {
+          "n": 50,
+          "accuracy": 0.68,
+          "correct": 34,
+          "per_intent": {
+            "hint": {
+              "precision": 0.8333,
+              "recall": 0.5,
+              "f1": 0.625,
+              "tp": 5,
+              "fp": 1,
+              "fn": 5
+            },
+            "explanation": {
+              "precision": 0.8333,
+              "recall": 0.5,
+              "f1": 0.625,
+              "tp": 5,
+              "fp": 1,
+              "fn": 5
+            },
+            "encouragement": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235,
+              "tp": 7,
+              "fp": 0,
+              "fn": 3
+            },
+            "question": {
+              "precision": 0.5,
+              "recall": 0.8,
+              "f1": 0.6154,
+              "tp": 8,
+              "fp": 8,
+              "fn": 2
+            },
+            "wrong_info": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 0.8182,
+              "recall": 0.9,
+              "f1": 0.8571,
+              "tp": 9,
+              "fp": 2,
+              "fn": 1
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.55,
+            "reduce_distracted": 0.7
+          },
+          "mean_latency": 0.3848,
+          "invalid_count": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          22,
+          1,
+          0,
+          6,
+          1,
+          0
+        ],
+        [
+          0,
+          24,
+          1,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          27,
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          28,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          19,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          29
+        ]
+      ]
+    },
+    "B": {
+      "overall": {
+        "n": 170,
+        "accuracy": 0.7353,
+        "correct": 125,
+        "per_intent": {
+          "hint": {
+            "precision": 0.625,
+            "recall": 0.6667,
+            "f1": 0.6452,
+            "tp": 20,
+            "fp": 12,
+            "fn": 10
+          },
+          "explanation": {
+            "precision": 0.5946,
+            "recall": 0.7333,
+            "f1": 0.6567,
+            "tp": 22,
+            "fp": 15,
+            "fn": 8
+          },
+          "encouragement": {
+            "precision": 0.963,
+            "recall": 0.8667,
+            "f1": 0.9123,
+            "tp": 26,
+            "fp": 1,
+            "fn": 4
+          },
+          "question": {
+            "precision": 0.7222,
+            "recall": 0.4333,
+            "f1": 0.5417,
+            "tp": 13,
+            "fp": 5,
+            "fn": 17
+          },
+          "wrong_info": {
+            "precision": 0.6333,
+            "recall": 0.95,
+            "f1": 0.76,
+            "tp": 19,
+            "fp": 11,
+            "fn": 1
+          },
+          "off_topic": {
+            "precision": 0.9615,
+            "recall": 0.8333,
+            "f1": 0.8929,
+            "tp": 25,
+            "fp": 1,
+            "fn": 5
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.85,
+          "reduce_distracted": 0.8667
+        },
+        "mean_latency": 0.0003,
+        "invalid_count": 0
+      },
+      "by_source": {
+        "dev": {
+          "n": 60,
+          "accuracy": 0.8167,
+          "correct": 49,
+          "per_intent": {
+            "hint": {
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6667,
+              "tp": 6,
+              "fp": 2,
+              "fn": 4
+            },
+            "explanation": {
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "tp": 10,
+              "fp": 6,
+              "fn": 0
+            },
+            "encouragement": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "question": {
+              "precision": 0.8333,
+              "recall": 0.5,
+              "f1": 0.625,
+              "tp": 5,
+              "fp": 1,
+              "fn": 5
+            },
+            "wrong_info": {
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "tp": 9,
+              "fp": 1,
+              "fn": 1
+            },
+            "off_topic": {
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "tp": 9,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.9,
+            "reduce_distracted": 1.0
+          },
+          "mean_latency": 0.0002,
+          "invalid_count": 0
+        },
+        "test": {
+          "n": 60,
+          "accuracy": 0.75,
+          "correct": 45,
+          "per_intent": {
+            "hint": {
+              "precision": 0.6667,
+              "recall": 0.6,
+              "f1": 0.6316,
+              "tp": 6,
+              "fp": 3,
+              "fn": 4
+            },
+            "explanation": {
+              "precision": 0.5556,
+              "recall": 0.5,
+              "f1": 0.5263,
+              "tp": 5,
+              "fp": 4,
+              "fn": 5
+            },
+            "encouragement": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "question": {
+              "precision": 0.7778,
+              "recall": 0.7,
+              "f1": 0.7368,
+              "tp": 7,
+              "fp": 2,
+              "fn": 3
+            },
+            "wrong_info": {
+              "precision": 0.625,
+              "recall": 1.0,
+              "f1": 0.7692,
+              "tp": 10,
+              "fp": 6,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.75,
+            "reduce_distracted": 0.8
+          },
+          "mean_latency": 0.0003,
+          "invalid_count": 0
+        },
+        "test2": {
+          "n": 50,
+          "accuracy": 0.62,
+          "correct": 31,
+          "per_intent": {
+            "hint": {
+              "precision": 0.5333,
+              "recall": 0.8,
+              "f1": 0.64,
+              "tp": 8,
+              "fp": 7,
+              "fn": 2
+            },
+            "explanation": {
+              "precision": 0.5833,
+              "recall": 0.7,
+              "f1": 0.6364,
+              "tp": 7,
+              "fp": 5,
+              "fn": 3
+            },
+            "encouragement": {
+              "precision": 0.8889,
+              "recall": 0.8,
+              "f1": 0.8421,
+              "tp": 8,
+              "fp": 1,
+              "fn": 2
+            },
+            "question": {
+              "precision": 0.3333,
+              "recall": 0.1,
+              "f1": 0.1538,
+              "tp": 1,
+              "fp": 2,
+              "fn": 9
+            },
+            "wrong_info": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 4,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235,
+              "tp": 7,
+              "fp": 0,
+              "fn": 3
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.9,
+            "reduce_distracted": 0.8
+          },
+          "mean_latency": 0.0002,
+          "invalid_count": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          20,
+          6,
+          0,
+          2,
+          2,
+          0
+        ],
+        [
+          3,
+          22,
+          0,
+          2,
+          3,
+          0
+        ],
+        [
+          2,
+          1,
+          26,
+          0,
+          1,
+          0
+        ],
+        [
+          6,
+          6,
+          0,
+          13,
+          4,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          19,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          25
+        ]
+      ]
+    },
+    "C": {
+      "overall": {
+        "n": 170,
+        "accuracy": 0.4647,
+        "correct": 79,
+        "per_intent": {
+          "hint": {
+            "precision": 0.299,
+            "recall": 0.9667,
+            "f1": 0.4567,
+            "tp": 29,
+            "fp": 68,
+            "fn": 1
+          },
+          "explanation": {
+            "precision": 0.8333,
+            "recall": 0.1667,
+            "f1": 0.2778,
+            "tp": 5,
+            "fp": 1,
+            "fn": 25
+          },
+          "encouragement": {
+            "precision": 0.92,
+            "recall": 0.7667,
+            "f1": 0.8364,
+            "tp": 23,
+            "fp": 2,
+            "fn": 7
+          },
+          "question": {
+            "precision": 0.3333,
+            "recall": 0.0333,
+            "f1": 0.0606,
+            "tp": 1,
+            "fp": 2,
+            "fn": 29
+          },
+          "wrong_info": {
+            "precision": 0.2857,
+            "recall": 0.2,
+            "f1": 0.2353,
+            "tp": 4,
+            "fp": 10,
+            "fn": 16
+          },
+          "off_topic": {
+            "precision": 0.68,
+            "recall": 0.5667,
+            "f1": 0.6182,
+            "tp": 17,
+            "fp": 8,
+            "fn": 13
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.95,
+          "reduce_distracted": 0.7667
+        },
+        "mean_latency": 0.2136,
+        "invalid_count": 0
+      },
+      "by_source": {
+        "dev": {
+          "n": 60,
+          "accuracy": 0.5,
+          "correct": 30,
+          "per_intent": {
+            "hint": {
+              "precision": 0.3103,
+              "recall": 0.9,
+              "f1": 0.4615,
+              "tp": 9,
+              "fp": 20,
+              "fn": 1
+            },
+            "explanation": {
+              "precision": 0.75,
+              "recall": 0.3,
+              "f1": 0.4286,
+              "tp": 3,
+              "fp": 1,
+              "fn": 7
+            },
+            "encouragement": {
+              "precision": 0.8889,
+              "recall": 0.8,
+              "f1": 0.8421,
+              "tp": 8,
+              "fp": 1,
+              "fn": 2
+            },
+            "question": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 10
+            },
+            "wrong_info": {
+              "precision": 0.4286,
+              "recall": 0.3,
+              "f1": 0.3529,
+              "tp": 3,
+              "fp": 4,
+              "fn": 7
+            },
+            "off_topic": {
+              "precision": 0.6364,
+              "recall": 0.7,
+              "f1": 0.6667,
+              "tp": 7,
+              "fp": 4,
+              "fn": 3
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.95,
+            "reduce_distracted": 0.8
+          },
+          "mean_latency": 0.1834,
+          "invalid_count": 0
+        },
+        "test": {
+          "n": 60,
+          "accuracy": 0.4,
+          "correct": 24,
+          "per_intent": {
+            "hint": {
+              "precision": 0.2703,
+              "recall": 1.0,
+              "f1": 0.4255,
+              "tp": 10,
+              "fp": 27,
+              "fn": 0
+            },
+            "explanation": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.1818,
+              "tp": 1,
+              "fp": 0,
+              "fn": 9
+            },
+            "encouragement": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "question": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 10
+            },
+            "wrong_info": {
+              "precision": 0.1667,
+              "recall": 0.1,
+              "f1": 0.125,
+              "tp": 1,
+              "fp": 5,
+              "fn": 9
+            },
+            "off_topic": {
+              "precision": 0.5714,
+              "recall": 0.4,
+              "f1": 0.4706,
+              "tp": 4,
+              "fp": 3,
+              "fn": 6
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.95,
+            "reduce_distracted": 0.8
+          },
+          "mean_latency": 0.2466,
+          "invalid_count": 0
+        },
+        "test2": {
+          "n": 50,
+          "accuracy": 0.5,
+          "correct": 25,
+          "per_intent": {
+            "hint": {
+              "precision": 0.3226,
+              "recall": 1.0,
+              "f1": 0.4878,
+              "tp": 10,
+              "fp": 21,
+              "fn": 0
+            },
+            "explanation": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.1818,
+              "tp": 1,
+              "fp": 0,
+              "fn": 9
+            },
+            "encouragement": {
+              "precision": 0.875,
+              "recall": 0.7,
+              "f1": 0.7778,
+              "tp": 7,
+              "fp": 1,
+              "fn": 3
+            },
+            "question": {
+              "precision": 0.5,
+              "recall": 0.1,
+              "f1": 0.1667,
+              "tp": 1,
+              "fp": 1,
+              "fn": 9
+            },
+            "wrong_info": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 0.8571,
+              "recall": 0.6,
+              "f1": 0.7059,
+              "tp": 6,
+              "fp": 1,
+              "fn": 4
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.95,
+            "reduce_distracted": 0.7
+          },
+          "mean_latency": 0.2103,
+          "invalid_count": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          29,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          23,
+          5,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          7,
+          0,
+          23,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          1,
+          5,
+          7
+        ],
+        [
+          15,
+          0,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          6,
+          1,
+          2,
+          2,
+          2,
+          17
+        ]
+      ]
+    },
+    "D": {
+      "overall": {
+        "n": 170,
+        "accuracy": 0.8176,
+        "correct": 139,
+        "per_intent": {
+          "hint": {
+            "precision": 0.7297,
+            "recall": 0.9,
+            "f1": 0.806,
+            "tp": 27,
+            "fp": 10,
+            "fn": 3
+          },
+          "explanation": {
+            "precision": 0.7297,
+            "recall": 0.9,
+            "f1": 0.806,
+            "tp": 27,
+            "fp": 10,
+            "fn": 3
+          },
+          "encouragement": {
+            "precision": 0.9062,
+            "recall": 0.9667,
+            "f1": 0.9355,
+            "tp": 29,
+            "fp": 3,
+            "fn": 1
+          },
+          "question": {
+            "precision": 0.9286,
+            "recall": 0.4333,
+            "f1": 0.5909,
+            "tp": 13,
+            "fp": 1,
+            "fn": 17
+          },
+          "wrong_info": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.8182,
+            "tp": 18,
+            "fp": 6,
+            "fn": 2
+          },
+          "off_topic": {
+            "precision": 0.9615,
+            "recall": 0.8333,
+            "f1": 0.8929,
+            "tp": 25,
+            "fp": 1,
+            "fn": 5
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.9667,
+          "reduce_distracted": 0.9667
+        },
+        "mean_latency": 0.0003,
+        "invalid_count": 0
+      },
+      "by_source": {
+        "dev": {
+          "n": 60,
+          "accuracy": 0.85,
+          "correct": 51,
+          "per_intent": {
+            "hint": {
+              "precision": 0.8182,
+              "recall": 0.9,
+              "f1": 0.8571,
+              "tp": 9,
+              "fp": 2,
+              "fn": 1
+            },
+            "explanation": {
+              "precision": 0.6667,
+              "recall": 1.0,
+              "f1": 0.8,
+              "tp": 10,
+              "fp": 5,
+              "fn": 0
+            },
+            "encouragement": {
+              "precision": 0.9091,
+              "recall": 1.0,
+              "f1": 0.9524,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0
+            },
+            "question": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6667,
+              "tp": 5,
+              "fp": 0,
+              "fn": 5
+            },
+            "wrong_info": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8889,
+              "tp": 8,
+              "fp": 0,
+              "fn": 2
+            },
+            "off_topic": {
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "tp": 9,
+              "fp": 1,
+              "fn": 1
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 1.0,
+            "reduce_distracted": 1.0
+          },
+          "mean_latency": 0.0003,
+          "invalid_count": 0
+        },
+        "test": {
+          "n": 60,
+          "accuracy": 0.9,
+          "correct": 54,
+          "per_intent": {
+            "hint": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            },
+            "explanation": {
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "tp": 9,
+              "fp": 1,
+              "fn": 1
+            },
+            "encouragement": {
+              "precision": 0.9091,
+              "recall": 1.0,
+              "f1": 0.9524,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0
+            },
+            "question": {
+              "precision": 0.875,
+              "recall": 0.7,
+              "f1": 0.7778,
+              "tp": 7,
+              "fp": 1,
+              "fn": 3
+            },
+            "wrong_info": {
+              "precision": 0.7692,
+              "recall": 1.0,
+              "f1": 0.8696,
+              "tp": 10,
+              "fp": 3,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 1.0,
+              "recall": 0.9,
+              "f1": 0.9474,
+              "tp": 9,
+              "fp": 0,
+              "fn": 1
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 0.9,
+            "reduce_distracted": 1.0
+          },
+          "mean_latency": 0.0003,
+          "invalid_count": 0
+        },
+        "test2": {
+          "n": 50,
+          "accuracy": 0.68,
+          "correct": 34,
+          "per_intent": {
+            "hint": {
+              "precision": 0.5294,
+              "recall": 0.9,
+              "f1": 0.6667,
+              "tp": 9,
+              "fp": 8,
+              "fn": 1
+            },
+            "explanation": {
+              "precision": 0.6667,
+              "recall": 0.8,
+              "f1": 0.7273,
+              "tp": 8,
+              "fp": 4,
+              "fn": 2
+            },
+            "encouragement": {
+              "precision": 0.9,
+              "recall": 0.9,
+              "f1": 0.9,
+              "tp": 9,
+              "fp": 1,
+              "fn": 1
+            },
+            "question": {
+              "precision": 1.0,
+              "recall": 0.1,
+              "f1": 0.1818,
+              "tp": 1,
+              "fp": 0,
+              "fn": 9
+            },
+            "wrong_info": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "tp": 0,
+              "fp": 3,
+              "fn": 0
+            },
+            "off_topic": {
+              "precision": 1.0,
+              "recall": 0.7,
+              "f1": 0.8235,
+              "tp": 7,
+              "fp": 0,
+              "fn": 3
+            }
+          },
+          "engine_effect": {
+            "boost_correct": 1.0,
+            "reduce_distracted": 0.9
+          },
+          "mean_latency": 0.0004,
+          "invalid_count": 0
+        }
+      },
+      "confusion_matrix": [
+        [
+          27,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          2,
+          27,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          29,
+          0,
+          1,
+          0
+        ],
+        [
+          7,
+          6,
+          0,
+          13,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          18,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          25
+        ]
+      ]
+    }
+  },
+  "loso_results": {
+    "B": {
+      "dev": {
+        "n": 60,
+        "accuracy": 0.8333,
+        "correct": 50,
+        "per_intent": {
+          "hint": {
+            "precision": 1.0,
+            "recall": 0.6,
+            "f1": 0.75,
+            "tp": 6,
+            "fp": 0,
+            "fn": 4
+          },
+          "explanation": {
+            "precision": 0.7,
+            "recall": 0.7,
+            "f1": 0.7,
+            "tp": 7,
+            "fp": 3,
+            "fn": 3
+          },
+          "encouragement": {
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "question": {
+            "precision": 0.8182,
+            "recall": 0.9,
+            "f1": 0.8571,
+            "tp": 9,
+            "fp": 2,
+            "fn": 1
+          },
+          "wrong_info": {
+            "precision": 0.6923,
+            "recall": 0.9,
+            "f1": 0.7826,
+            "tp": 9,
+            "fp": 4,
+            "fn": 1
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.7,
+          "reduce_distracted": 1.0
+        },
+        "mean_latency": 0.0002,
+        "invalid_count": 0
+      },
+      "test": {
+        "n": 60,
+        "accuracy": 0.8667,
+        "correct": 52,
+        "per_intent": {
+          "hint": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2
+          },
+          "explanation": {
+            "precision": 0.6429,
+            "recall": 0.9,
+            "f1": 0.75,
+            "tp": 9,
+            "fp": 5,
+            "fn": 1
+          },
+          "encouragement": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "question": {
+            "precision": 0.8571,
+            "recall": 0.6,
+            "f1": 0.7059,
+            "tp": 6,
+            "fp": 1,
+            "fn": 4
+          },
+          "wrong_info": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "tp": 10,
+            "fp": 2,
+            "fn": 0
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.95,
+          "reduce_distracted": 1.0
+        },
+        "mean_latency": 0.0002,
+        "invalid_count": 0
+      },
+      "test2": {
+        "n": 50,
+        "accuracy": 0.68,
+        "correct": 34,
+        "per_intent": {
+          "hint": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1": 0.8,
+            "tp": 8,
+            "fp": 2,
+            "fn": 2
+          },
+          "explanation": {
+            "precision": 0.5333,
+            "recall": 0.8,
+            "f1": 0.64,
+            "tp": 8,
+            "fp": 7,
+            "fn": 2
+          },
+          "encouragement": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235,
+            "tp": 7,
+            "fp": 0,
+            "fn": 3
+          },
+          "question": {
+            "precision": 0.6,
+            "recall": 0.3,
+            "f1": 0.4,
+            "tp": 3,
+            "fp": 2,
+            "fn": 7
+          },
+          "wrong_info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 5,
+            "fn": 0
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.9,
+          "reduce_distracted": 0.7
+        },
+        "mean_latency": 0.0003,
+        "invalid_count": 0
+      }
+    },
+    "C": {
+      "dev": {
+        "n": 60,
+        "accuracy": 0.3833,
+        "correct": 23,
+        "per_intent": {
+          "hint": {
+            "precision": 0.2632,
+            "recall": 1.0,
+            "f1": 0.4167,
+            "tp": 10,
+            "fp": 28,
+            "fn": 0
+          },
+          "explanation": {
+            "precision": 1.0,
+            "recall": 0.1,
+            "f1": 0.1818,
+            "tp": 1,
+            "fp": 0,
+            "fn": 9
+          },
+          "encouragement": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235,
+            "tp": 7,
+            "fp": 0,
+            "fn": 3
+          },
+          "question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 10
+          },
+          "wrong_info": {
+            "precision": 0.2,
+            "recall": 0.2,
+            "f1": 0.2,
+            "tp": 2,
+            "fp": 8,
+            "fn": 8
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615,
+            "tp": 3,
+            "fp": 0,
+            "fn": 7
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.95,
+          "reduce_distracted": 0.7
+        },
+        "mean_latency": 0.126,
+        "invalid_count": 0
+      },
+      "test": {
+        "n": 60,
+        "accuracy": 0.4167,
+        "correct": 25,
+        "per_intent": {
+          "hint": {
+            "precision": 0.2439,
+            "recall": 1.0,
+            "f1": 0.3922,
+            "tp": 10,
+            "fp": 31,
+            "fn": 0
+          },
+          "explanation": {
+            "precision": 1.0,
+            "recall": 0.1,
+            "f1": 0.1818,
+            "tp": 1,
+            "fp": 0,
+            "fn": 9
+          },
+          "encouragement": {
+            "precision": 0.75,
+            "recall": 0.6,
+            "f1": 0.6667,
+            "tp": 6,
+            "fp": 2,
+            "fn": 4
+          },
+          "question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10
+          },
+          "wrong_info": {
+            "precision": 0.6667,
+            "recall": 0.2,
+            "f1": 0.3077,
+            "tp": 2,
+            "fp": 1,
+            "fn": 8
+          },
+          "off_topic": {
+            "precision": 0.8571,
+            "recall": 0.6,
+            "f1": 0.7059,
+            "tp": 6,
+            "fp": 1,
+            "fn": 4
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.9,
+          "reduce_distracted": 0.6
+        },
+        "mean_latency": 0.1885,
+        "invalid_count": 0
+      },
+      "test2": {
+        "n": 50,
+        "accuracy": 0.46,
+        "correct": 23,
+        "per_intent": {
+          "hint": {
+            "precision": 0.2857,
+            "recall": 1.0,
+            "f1": 0.4444,
+            "tp": 10,
+            "fp": 25,
+            "fn": 0
+          },
+          "explanation": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10
+          },
+          "encouragement": {
+            "precision": 1.0,
+            "recall": 0.7,
+            "f1": 0.8235,
+            "tp": 7,
+            "fp": 0,
+            "fn": 3
+          },
+          "question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 10
+          },
+          "wrong_info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 1,
+            "fn": 0
+          },
+          "off_topic": {
+            "precision": 0.8571,
+            "recall": 0.6,
+            "f1": 0.7059,
+            "tp": 6,
+            "fp": 1,
+            "fn": 4
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 1.0,
+          "reduce_distracted": 0.7
+        },
+        "mean_latency": 0.1362,
+        "invalid_count": 0
+      }
+    },
+    "D": {
+      "dev": {
+        "n": 60,
+        "accuracy": 0.95,
+        "correct": 57,
+        "per_intent": {
+          "hint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "explanation": {
+            "precision": 0.8333,
+            "recall": 1.0,
+            "f1": 0.9091,
+            "tp": 10,
+            "fp": 2,
+            "fn": 0
+          },
+          "encouragement": {
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "question": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          },
+          "wrong_info": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 1.0,
+          "reduce_distracted": 1.0
+        },
+        "mean_latency": 0.0004,
+        "invalid_count": 0
+      },
+      "test": {
+        "n": 60,
+        "accuracy": 0.8833,
+        "correct": 53,
+        "per_intent": {
+          "hint": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          },
+          "explanation": {
+            "precision": 0.6923,
+            "recall": 0.9,
+            "f1": 0.7826,
+            "tp": 9,
+            "fp": 4,
+            "fn": 1
+          },
+          "encouragement": {
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "question": {
+            "precision": 0.8571,
+            "recall": 0.6,
+            "f1": 0.7059,
+            "tp": 6,
+            "fp": 1,
+            "fn": 4
+          },
+          "wrong_info": {
+            "precision": 0.9091,
+            "recall": 1.0,
+            "f1": 0.9524,
+            "tp": 10,
+            "fp": 1,
+            "fn": 0
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 0.95,
+          "reduce_distracted": 1.0
+        },
+        "mean_latency": 0.0002,
+        "invalid_count": 0
+      },
+      "test2": {
+        "n": 50,
+        "accuracy": 0.76,
+        "correct": 38,
+        "per_intent": {
+          "hint": {
+            "precision": 0.75,
+            "recall": 0.9,
+            "f1": 0.8182,
+            "tp": 9,
+            "fp": 3,
+            "fn": 1
+          },
+          "explanation": {
+            "precision": 0.6,
+            "recall": 0.9,
+            "f1": 0.72,
+            "tp": 9,
+            "fp": 6,
+            "fn": 1
+          },
+          "encouragement": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1": 0.9474,
+            "tp": 9,
+            "fp": 0,
+            "fn": 1
+          },
+          "question": {
+            "precision": 1.0,
+            "recall": 0.3,
+            "f1": 0.4615,
+            "tp": 3,
+            "fp": 0,
+            "fn": 7
+          },
+          "wrong_info": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0
+          },
+          "off_topic": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8889,
+            "tp": 8,
+            "fp": 0,
+            "fn": 2
+          }
+        },
+        "engine_effect": {
+          "boost_correct": 1.0,
+          "reduce_distracted": 0.9
+        },
+        "mean_latency": 0.0004,
+        "invalid_count": 0
+      }
+    }
+  }
+}
